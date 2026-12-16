@@ -4,22 +4,32 @@ using UnityEngine;
 public class Goal : MonoBehaviour
 {
     [SerializeField] private AudioClip goalSound;
+    [Tooltip("Tick in the last level: shows 'Level complete!' instead of just playing a sound.")]
+    [SerializeField] private bool endsLevel = false;
 
     private AudioSource audioSource;
-    private bool played;
+    private bool triggered;
 
     void Awake()
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f; // 2D sound, so it isn't quiet because of camera distance
+        audioSource.spatialBlend = 0f;
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (played || !other.CompareTag("Player")) return;
+        if (triggered || !other.CompareTag("Player")) return;
+        triggered = true;
 
-        played = true;
-        audioSource.PlayOneShot(goalSound);
+        if (endsLevel)
+        {
+            // GameManager plays the win jingle itself, so the pole sound is skipped here.
+            GameManager.Instance.LevelComplete();
+        }
+        else
+        {
+            audioSource.PlayOneShot(goalSound);
+        }
     }
 }
