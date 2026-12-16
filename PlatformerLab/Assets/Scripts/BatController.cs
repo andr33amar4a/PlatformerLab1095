@@ -17,6 +17,7 @@ public class BatController : MonoBehaviour
     [SerializeField] private AudioClip stompClip;
 
     private Rigidbody2D rb;
+    private Collider2D col;
     private Vector2 startPosition;
     private float xOffset;
     private float time;
@@ -25,6 +26,7 @@ public class BatController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<Collider2D>();
     }
 
     void Start()
@@ -52,7 +54,7 @@ public class BatController : MonoBehaviour
         if (!collision.collider.CompareTag("Player")) return;
 
         // Same rule as the Patroller: if the player is above us, it's a stomp.
-        if (collision.transform.position.y > transform.position.y + 0.5f)
+        if (collision.collider.bounds.min.y > col.bounds.center.y)
         {
             Rigidbody2D playerBody = collision.rigidbody;
             playerBody.linearVelocity = new Vector2(playerBody.linearVelocity.x, stompBounce);

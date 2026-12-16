@@ -69,7 +69,7 @@ public class HopperController : MonoBehaviour
     {
         if (!collision.collider.CompareTag("Player")) return;
 
-        if (collision.transform.position.y > transform.position.y + 0.5f)
+        if (collision.collider.bounds.min.y > col.bounds.center.y)
         {
             Rigidbody2D playerBody = collision.rigidbody;
             playerBody.linearVelocity = new Vector2(playerBody.linearVelocity.x, stompBounce);
